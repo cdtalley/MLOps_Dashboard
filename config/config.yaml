@@ -1,0 +1,32 @@
+# Application configuration
+
+azure:
+  subscription_id: "${AZURE_SUBSCRIPTION_ID}"
+  resource_group: "${AZURE_ML_RESOURCE_GROUP}"
+  workspace_name: "${AZURE_ML_WORKSPACE_NAME}"
+  openai_deployment: "gpt-4"
+  embedding_deployment: "text-embedding-ada-002"
+  speech_region: "eastus"
+
+rag:
+  chunk_size: 1000
+  chunk_overlap: 200
+  similarity_threshold: 0.7
+  top_k: 3
+
+agents:
+  use_azure: true
+  model: "gpt-4"
+  temperature: 0.1
+  max_tokens: 2000
+
+monitoring:
+  enable_prometheus: true
+  log_level: "INFO"
+  log_file: "logs/app.log"
+
+deployment:
+  instance_type: "Standard_DS2_v2"
+  instance_count: 1
+  timeout: 30
+
