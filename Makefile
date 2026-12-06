@@ -1,8 +1,7 @@
 .PHONY: install test lint format clean run-examples deploy
 
 install:
-	pip install -r requirements.txt
-	pip install -e .
+	pip install -e ".[dev]"
 
 test:
 	pytest tests/ -v --cov=. --cov-report=html
@@ -35,7 +34,7 @@ deploy:
 	python -m azure_ml.deployment
 
 setup-dev:
-	pip install -r requirements.txt
-	pip install pytest pytest-cov black flake8 mypy
+	pip install -e ".[dev]"
+	pip install pytest-cov black flake8 mypy
 	cp .env.example .env
 

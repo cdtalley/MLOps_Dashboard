@@ -5,9 +5,9 @@ from typing import List, Tuple, Optional
 import numpy as np
 from dataclasses import dataclass
 
-from langchain.schema import Document
-from langchain.vectorstores import FAISS
-from langchain.vectorstores.base import VectorStoreRetriever
+from langchain_core.documents import Document
+from langchain_community.vectorstores import FAISS
+from langchain_core.vectorstores import VectorStoreRetriever
 
 from .embedding_service import EmbeddingService
 
@@ -38,7 +38,10 @@ class VectorStore:
         if self._faiss_store is None:
             self._faiss_store = FAISS.from_documents(
                 documents,
-                self.embedding_service.azure_embeddings if self.embedding_service.use_azure else None
+                # Local mode: EmbeddingService is a LangChain Embeddings over SentenceTransformer
+                self.embedding_service.azure_embeddings
+                if self.embedding_service.use_azure
+                else self.embedding_service,
             )
         else:
             self._faiss_store.add_documents(documents)

@@ -38,7 +38,7 @@ class TestVectorStore:
     
     def test_add_documents(self):
         """Test adding documents to vector store."""
-        from langchain.schema import Document
+        from langchain_core.documents import Document
         
         service = EmbeddingService(use_azure=False)
         store = VectorStore(service)
@@ -53,7 +53,7 @@ class TestVectorStore:
     
     def test_similarity_search(self):
         """Test similarity search."""
-        from langchain.schema import Document
+        from langchain_core.documents import Document
         
         service = EmbeddingService(use_azure=False)
         store = VectorStore(service)

@@ -4,13 +4,14 @@ import logging
 from typing import List, Optional
 import numpy as np
 
+from langchain_core.embeddings import Embeddings
 from langchain_openai import AzureOpenAIEmbeddings
 from sentence_transformers import SentenceTransformer
 
 logger = logging.getLogger(__name__)
 
 
-class EmbeddingService:
+class EmbeddingService(Embeddings):
     """Service for generating document embeddings."""
     
     def __init__(

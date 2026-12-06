@@ -72,3 +72,20 @@ htmlcov/
 *.faiss
 *.index
 
+
+# Secrets and local env
+.env.*
+*.pem
+*.key
+# Python
+.ruff_cache/
+.mypy_cache/
+# Node
+node_modules/
+.next/
+npm-debug.log*
+# Local data dumps
+*.dump
+*.sql.gz
+*.sqlite
+*.sqlite3
