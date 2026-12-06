@@ -52,7 +52,7 @@ git push origin main
 
 ### Step 3: Wait & Access
 - GitHub will build automatically (~2 minutes)
-- Your site: `https://yourusername.github.io/MLOps/`
+- Your site: `https://cdtalley.github.io/MLOps_Dashboard/` (Pages serves the repo name, so set `basePath` and `assetPrefix` in `next.config` to `/MLOps_Dashboard` before deploying)
 
 ---
 

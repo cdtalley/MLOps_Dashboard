@@ -17,7 +17,7 @@
    - The workflow will automatically deploy
 
 3. **Access your site:**
-   - URL: `https://yourusername.github.io/MLOps/`
+   - URL: `https://cdtalley.github.io/MLOps_Dashboard/` (Pages serves the repo name, so set `basePath` and `assetPrefix` in `next.config` to `/MLOps_Dashboard` before deploying)
 
 ### Option 2: Manual Build & Deploy
 

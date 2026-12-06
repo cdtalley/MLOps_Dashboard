@@ -31,7 +31,7 @@ npm run dev
    - Save
 
 3. **Access your site:**
-   - URL: `https://yourusername.github.io/MLOps/`
+   - URL: `https://cdtalley.github.io/MLOps_Dashboard/` (Pages serves the repo name, so set `basePath` and `assetPrefix` in `next.config` to `/MLOps_Dashboard` before deploying)
    - Takes ~2 minutes to deploy
 
 ### Manual Build

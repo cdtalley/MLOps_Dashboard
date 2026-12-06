@@ -15,7 +15,7 @@ setup(
     description="Production-grade AI/ML system for document comparison and audit workflows",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/yourusername/ai-document-intelligence",
+    url="https://github.com/cdtalley/MLOps_Dashboard",
     packages=find_packages(),
     classifiers=[
         "Development Status :: 4 - Beta",
