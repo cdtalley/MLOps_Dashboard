@@ -1,6 +1,6 @@
 # AI Document Intelligence & Audit System
 
-A production-grade AI/ML system for document comparison, multi-agent orchestration, and automated audit workflows. Built with RAG, LangChain, and Azure ML integration.
+Document intelligence and audit system: RAG-based contract-versus-invoice comparison, a coordinator with specialist audit agents, Azure ML deployment hooks, and a Next.js MLOps dashboard for a churn model.
 
 ## Overview
 
@@ -8,7 +8,7 @@ This system provides:
 - **RAG-based document comparison**: Compare contracts vs invoices, identify discrepancies
 - **Multi-agent orchestration**: Coordinated agents for audit tasks and decision support
 - **Transcription & NLP pipelines**: Customer interaction analysis and insights
-- **Azure ML deployment**: Scalable, production-ready model serving
+- **Azure ML deployment**: scoring script, experiment tracking and deployment configuration
 
 ## Architecture
 
@@ -23,7 +23,7 @@ This system provides:
 
 ## Quick Start
 
-### Option 1: Next.js Dashboard (Recommended for Showcase)
+### Option 1: Next.js dashboard
 
 ```bash
 # Install Python dependencies
@@ -70,12 +70,12 @@ python -m agents.orchestrator --task audit_contract_compliance
 
 ## Features
 
-### 🚀 Next.js Dashboard (NEW!)
-- **Modern Web Application** - Beautiful, responsive UI with animations
-- **Real-time Predictions** - Interactive churn prediction interface
+### Next.js dashboard
+- **Web application**: responsive Next.js UI
+- **Predictions**: interactive churn scoring interface
 - **Data Explorer** - Interactive visualizations with filters
-- **Model Performance** - Comprehensive metrics dashboard
-- **MLOps Monitoring** - Production monitoring and drift detection
+- **Model performance**: metrics dashboard
+- **MLOps monitoring**: drift and performance views
 - **Feature Analysis** - Feature importance visualization
 
 ### 📓 End-to-End MLOps Notebook
@@ -135,11 +135,10 @@ python -m agents.orchestrator --task audit_contract_compliance
 
 ## Key Features
 
-- **Production-ready**: Error handling, logging, monitoring
-- **Scalable**: Designed for Azure ML deployment
-- **Modular**: Reusable components across business units
-- **Observable**: Metrics, logging, and experiment tracking
-- **Extensible**: Easy to add new agents or workflows
+- **Error handling, structured logging and metrics** in `monitoring/`
+- **Azure ML deployment** configuration in `azure_ml/`
+- **Modular agents**: add a specialist by subclassing `base_agent.py`
+- **Experiment tracking** with MLflow
 
 ## Development
 
@@ -157,13 +156,10 @@ make format
 make run-examples
 ```
 
-## Expert Resources
+## Design documentation
 
-For deep understanding of the system and interview preparation:
-
-- **[EXPERT_FOCUS.md](EXPERT_FOCUS.md)** - Priority areas to master for expert-level expertise
-- **[TECHNICAL_DECISIONS.md](TECHNICAL_DECISIONS.md)** - Design decisions and rationale
-- **[INTERVIEW_PREP.md](INTERVIEW_PREP.md)** - Interview questions and answers
+- **[TECHNICAL_DECISIONS.md](TECHNICAL_DECISIONS.md)**: design decisions and rationale
+- **[ARCHITECTURE.md](ARCHITECTURE.md)**: system architecture
 
 ## License
 
