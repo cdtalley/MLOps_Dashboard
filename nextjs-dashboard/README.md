@@ -76,7 +76,7 @@ npm install
 ## 📚 More Info
 
 - See `GITHUB_PAGES_SETUP.md` for deployment details
-- See `../RUN_NOW.md` for quick start guide
+- See `../QUICKSTART.md` for the quick start guide
 
 ---
 
