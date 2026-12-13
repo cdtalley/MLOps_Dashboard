@@ -78,7 +78,7 @@ python -m agents.orchestrator --task audit_contract_compliance
 - **MLOps monitoring**: drift and performance views
 - **Feature Analysis** - Feature importance visualization
 
-### 📓 End-to-End MLOps Notebook
+### End-to-End MLOps Notebook
 - Complete workflow from raw data to insights
 - 5 ML models trained and compared
 - MLflow experiment tracking

@@ -71,7 +71,7 @@ pip install -r requirements.txt
 ### Kaggle API Setup (Optional)
 To download datasets automatically:
 1. Create a Kaggle account at https://www.kaggle.com
-2. Go to Account → Create New API Token
+2. Go to Account  Create New API Token
 3. Download `kaggle.json`
 4. Place it in `~/.kaggle/` (Linux/Mac) or `C:\Users\<username>\.kaggle\` (Windows)
 5. Set permissions: `chmod 600 ~/.kaggle/kaggle.json`
@@ -119,20 +119,20 @@ The notebook generates:
 ## Key Highlights
 
 ### Data Science Skills Demonstrated
-- ✅ Handling messy real-world data
-- ✅ Advanced feature engineering
-- ✅ Multiple algorithm comparison
-- ✅ Comprehensive evaluation metrics
-- ✅ Feature importance analysis
-- ✅ Business insight generation
+- Handling messy real-world data
+- Advanced feature engineering
+- Multiple algorithm comparison
+- Comprehensive evaluation metrics
+- Feature importance analysis
+- Business insight generation
 
 ### MLOps Skills Demonstrated
-- ✅ Experiment tracking (MLflow)
-- ✅ Model versioning
-- ✅ Performance monitoring
-- ✅ Data drift detection
-- ✅ Production deployment preparation
-- ✅ Artifact management
+- Experiment tracking (MLflow)
+- Model versioning
+- Performance monitoring
+- Data drift detection
+- Production deployment preparation
+- Artifact management
 
 ## Customization
 

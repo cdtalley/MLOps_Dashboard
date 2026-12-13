@@ -1,14 +1,14 @@
-# 🚀 Next.js Dashboard Setup Guide
+# Next.js Dashboard Setup Guide
 
 ## Overview
 
 A stunning, modern Next.js dashboard showcasing your complete MLOps pipeline with:
-- ✨ Beautiful gradient UI with glassmorphism effects
-- 🎨 Smooth Framer Motion animations
-- 📊 Interactive Plotly visualizations
-- ⚡ Real-time predictions via API
-- 📱 Fully responsive design
-- 🚀 Production-ready deployment
+- Beautiful gradient UI with glassmorphism effects
+- Smooth Framer Motion animations
+- Interactive Plotly visualizations
+- Real-time predictions via API
+- Fully responsive design
+- Production-ready deployment
 
 ## Quick Start
 
@@ -163,11 +163,11 @@ PYTHON_PATH=/usr/bin/python3
 
 ## Performance
 
-- ✅ Server-side rendering
-- ✅ Image optimization
-- ✅ Code splitting
-- ✅ Lazy loading
-- ✅ Optimized bundle size
+- Server-side rendering
+- Image optimization
+- Code splitting
+- Lazy loading
+- Optimized bundle size
 
 ## Browser Support
 
@@ -212,14 +212,14 @@ npm run build
 
 ## Showcase Tips
 
-- **Demo Flow**: Home → Predictor → Performance → Monitoring
+- **Demo Flow**: Home  Predictor  Performance  Monitoring
 - **Highlight**: Real-time predictions and smooth animations
 - **Mention**: Modern tech stack (Next.js, TypeScript, Tailwind)
 - **Emphasize**: Production-ready code and deployment
 
 ---
 
-**Ready to impress! 🚀**
+**Ready to impress! **
 
 
 

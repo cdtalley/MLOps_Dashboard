@@ -148,7 +148,7 @@ This document explains the **why** behind key technical choices, demonstrating e
 
 **Rationale**:
 - **Track experiments**: All runs logged with parameters and metrics
-- **Model registry**: Promote models through stages (dev → staging → prod)
+- **Model registry**: Promote models through stages (dev  staging  prod)
 - **Rollback capability**: Can quickly revert to previous version
 - **A/B testing**: Can deploy multiple versions simultaneously
 
@@ -165,9 +165,9 @@ This document explains the **why** behind key technical choices, demonstrating e
 **Decision**: Fallback at every critical layer
 
 **Rationale**:
-- **Azure → Local**: If Azure OpenAI fails, use local embeddings
-- **LLM → Rule-based**: If LLM fails, use pattern matching
-- **Agent → Default**: If agent fails, return structured error
+- **Azure  Local**: If Azure OpenAI fails, use local embeddings
+- **LLM  Rule-based**: If LLM fails, use pattern matching
+- **Agent  Default**: If agent fails, return structured error
 
 **Why this matters**:
 - Production systems must work even when dependencies fail

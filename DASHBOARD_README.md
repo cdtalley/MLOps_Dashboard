@@ -1,4 +1,4 @@
-# 🚀 MLOps Showcase Dashboard - Plotly Dash & Voila
+# MLOps Showcase Dashboard - Plotly Dash & Voila
 
 Professional interactive web applications showcasing the complete MLOps pipeline.
 
@@ -53,28 +53,28 @@ Notebook web app opens at: `http://localhost:8866`
 ## Dash Dashboard Features
 
 ### Pages:
-- **🏠 Home** - Overview and navigation
-- **📈 Data Explorer** - Interactive data visualizations with filters
-- **🤖 Model Predictor** - Real-time churn predictions
-- **📊 Model Performance** - Comprehensive metrics
-- **🔍 Feature Analysis** - Feature importance
-- **📉 MLOps Monitoring** - Production monitoring
+- ** Home** - Overview and navigation
+- ** Data Explorer** - Interactive data visualizations with filters
+- ** Model Predictor** - Real-time churn predictions
+- ** Model Performance** - Comprehensive metrics
+- ** Feature Analysis** - Feature importance
+- ** MLOps Monitoring** - Production monitoring
 
 ### Key Features:
-- ✅ Real-time predictions with probability scores
-- ✅ Interactive Plotly visualizations
-- ✅ Filterable data exploration
-- ✅ Beautiful gradient UI
-- ✅ Responsive design
-- ✅ Professional styling
+- Real-time predictions with probability scores
+- Interactive Plotly visualizations
+- Filterable data exploration
+- Beautiful gradient UI
+- Responsive design
+- Professional styling
 
 ## Voila Features
 
-- ✅ Converts notebook directly to web app
-- ✅ All notebook cells become interactive
-- ✅ Preserves all visualizations
-- ✅ No code changes needed
-- ✅ Great for showcasing notebook work
+- Converts notebook directly to web app
+- All notebook cells become interactive
+- Preserves all visualizations
+- No code changes needed
+- Great for showcasing notebook work
 
 ## Customization
 

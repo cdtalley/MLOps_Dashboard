@@ -1,4 +1,4 @@
-# 🚀 Quick Start Guide - MLOps Showcase
+# Quick Start Guide - MLOps Showcase
 
 Get up and running with the complete MLOps showcase in minutes!
 
@@ -16,7 +16,7 @@ pip install -r requirements.txt
 # Launch Jupyter Notebook
 jupyter notebook notebooks/end_to_end_mlops_showcase.ipynb
 
-# Run all cells (Cell → Run All)
+# Run all cells (Cell  Run All)
 # This will create model artifacts in artifacts/ directory
 ```
 
@@ -32,11 +32,11 @@ streamlit run streamlit_app.py
 ### Step 3: Explore!
 - Dashboard opens at `http://localhost:8501`
 - Navigate through different pages:
-  - 📈 Data Explorer
-  - 🤖 Model Predictor
-  - 📊 Model Performance
-  - 🔍 Feature Analysis
-  - 📉 MLOps Monitoring
+  - Data Explorer
+  - Model Predictor
+  - Model Performance
+  - Feature Analysis
+  - MLOps Monitoring
 
 ## Option 2: Jupyter Notebook Only
 
@@ -72,29 +72,29 @@ mlflow ui
 ## What You'll See
 
 ### Dashboard Features
-- ✅ Real-time churn predictions
-- ✅ Interactive data visualizations
-- ✅ Model performance metrics
-- ✅ Feature importance analysis
-- ✅ Production monitoring simulation
+- Real-time churn predictions
+- Interactive data visualizations
+- Model performance metrics
+- Feature importance analysis
+- Production monitoring simulation
 
 ### Notebook Features
-- ✅ Complete data pipeline
-- ✅ 5 ML models trained and compared
-- ✅ MLflow experiment tracking
-- ✅ Interactive Plotly visualizations
-- ✅ Business insights generation
+- Complete data pipeline
+- 5 ML models trained and compared
+- MLflow experiment tracking
+- Interactive Plotly visualizations
+- Business insights generation
 
 ## Troubleshooting
 
 ### "Model not found"
-→ Run the notebook first to train the model
+Run the notebook first to train the model
 
 ### "Data not found"
-→ Download dataset (see Dataset Setup above)
+Download dataset (see Dataset Setup above)
 
 ### Port already in use
-→ Use different port: `streamlit run streamlit_app.py --server.port 8502`
+Use different port: `streamlit run streamlit_app.py --server.port 8502`
 
 ## Next Steps
 
@@ -122,7 +122,7 @@ MLOps/
 - Notebook README: `notebooks/README.md`
 - Main README: `README.md`
 
-Happy exploring! 🎉
+Happy exploring! 
 
 
 

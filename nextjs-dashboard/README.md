@@ -1,8 +1,8 @@
-# 🚀 MLOps Showcase Dashboard
+# MLOps Showcase Dashboard
 
 A stunning Next.js dashboard showcasing your complete MLOps pipeline.
 
-## 🏃 Run It Now!
+## Run It Now!
 
 ```bash
 # 1. Install dependencies (first time only)
@@ -14,7 +14,7 @@ npm run dev
 
 **Open:** http://localhost:3000
 
-## 📦 For GitHub Pages Hosting
+## For GitHub Pages Hosting
 
 ### Automatic Deployment (Easiest)
 
@@ -26,7 +26,7 @@ npm run dev
    ```
 
 2. **Enable GitHub Pages:**
-   - Go to repo → Settings → Pages
+   - Go to repo  Settings  Pages
    - Source: **GitHub Actions**
    - Save
 
@@ -41,15 +41,15 @@ npm run build
 # Upload 'out' folder to GitHub Pages
 ```
 
-## 🎨 Features
+## Features
 
-- ✨ Beautiful gradient UI
-- 🎯 Real-time predictions
-- 📊 Interactive charts
-- 📱 Fully responsive
-- ⚡ Fast & optimized
+- Beautiful gradient UI
+- Real-time predictions
+- Interactive charts
+- Fully responsive
+- Fast & optimized
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 nextjs-dashboard/
@@ -59,7 +59,7 @@ nextjs-dashboard/
 └── package.json      # Dependencies
 ```
 
-## 🛠️ Troubleshooting
+## Troubleshooting
 
 **Port 3000 in use?**
 ```bash
@@ -73,11 +73,11 @@ rm -rf node_modules package-lock.json
 npm install
 ```
 
-## 📚 More Info
+## More Info
 
 - See `GITHUB_PAGES_SETUP.md` for deployment details
 - See `../QUICKSTART.md` for the quick start guide
 
 ---
 
-**Ready to showcase! 🎉**
+**Ready to showcase! **
