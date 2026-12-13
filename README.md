@@ -1,5 +1,28 @@
 # AI Document Intelligence & Audit System
 
+## In plain language
+
+This is a document-intelligence layout: compare a contract with an invoice, then route the result through specialist steps. Parts of the pipeline call an LLM when credentials are present. Without them, the tests check structure and do not claim a model score.
+
+Who it is for: someone reading Drake Talley's document-audit design.
+
+How it works:
+
+1. Text is split into chunks.
+2. A comparator looks for mismatches between two documents.
+3. Specialist steps attach a structured note.
+
+Quickstart:
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install pytest langchain-core langchain-openai
+pytest tests/test_pipelines.py -q
+```
+
+Limits: a full comparison needs an API key. This repository does not ship a measured accuracy number.
+
+
 Document intelligence and audit system: RAG-based contract-versus-invoice comparison, a coordinator with specialist audit agents, Azure ML deployment hooks, and a Next.js MLOps dashboard for a churn model.
 
 ## Overview
