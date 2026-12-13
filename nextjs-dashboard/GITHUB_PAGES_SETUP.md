@@ -12,7 +12,7 @@
    ```
 
 2. **Enable GitHub Pages:**
-   - Go to your repo → Settings → Pages
+   - Go to your repo  Settings  Pages
    - Source: GitHub Actions
    - The workflow will automatically deploy
 
