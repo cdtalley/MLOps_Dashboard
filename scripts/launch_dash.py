@@ -9,6 +9,8 @@ def main():
     
     if not app_path.exists():
         print(f"Error: Dashboard not found at {app_path}")
+        print("Plotly Dash is not in this repo. Use the Next.js app:")
+        print("  cd nextjs-dashboard && npm install && npm run dev")
         sys.exit(1)
     
     print("🚀 Launching MLOps Showcase Dashboard (Plotly Dash)...")

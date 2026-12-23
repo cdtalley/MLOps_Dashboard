@@ -1,225 +1,140 @@
 # Next.js Dashboard Setup Guide
 
-## Overview
-
-A stunning, modern Next.js dashboard showcasing your complete MLOps pipeline with:
-- Beautiful gradient UI with glassmorphism effects
-- Smooth Framer Motion animations
-- Interactive Plotly visualizations
-- Real-time predictions via API
-- Fully responsive design
-- Production-ready deployment
+Modern Next.js (App Router) UI for the MLOps churn showcase: prediction, exploration, performance, features, and monitoring.
 
 ## Quick Start
 
-### 1. Install Dependencies
+### 1. Install dependencies
 
 ```bash
 cd nextjs-dashboard
 npm install
 ```
 
-### 2. Train the Model (if not done)
+### 2. Launch dashboard
 
 ```bash
-# Run the notebook to create model artifacts
-jupyter notebook notebooks/end_to_end_mlops_showcase.ipynb
-# Run all cells
-```
-
-### 3. Launch Dashboard
-
-**Windows:**
-```bash
-scripts\launch_nextjs.bat
-```
-
-**Mac/Linux:**
-```bash
+# from repo root
 bash scripts/launch_nextjs.sh
-```
 
-**Or manually:**
-```bash
+# or
 cd nextjs-dashboard
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000)
+Open http://localhost:3000
 
 ## Project Structure
 
 ```
 nextjs-dashboard/
 ├── app/
-│   ├── page.tsx              # Home page
-│   ├── predictor/            # Prediction page
+│   ├── page.tsx              # Home
+│   ├── predictor/            # Prediction
 │   ├── explorer/             # Data explorer
 │   ├── performance/          # Performance metrics
 │   ├── features/             # Feature analysis
-│   ├── monitoring/           # Monitoring dashboard
-│   └── api/                  # API routes
-├── components/               # React components
-│   ├── Navigation.tsx
-│   └── MetricCard.tsx
-├── public/                   # Static assets
-└── styles/                   # Global styles
+│   ├── monitoring/           # Monitoring
+│   ├── deployment/           # Deployment notes UI
+│   └── api/                  # API routes (available in `next dev`, not on static Pages export)
+├── components/               # Shared React components
+└── types/                    # TypeScript declarations
 ```
 
 ## Features
 
 ### Pages
 
-1. **Home** (`/`) - Beautiful landing page with metrics
-2. **Data Explorer** (`/explorer`) - Interactive data visualizations
-3. **Model Predictor** (`/predictor`) - Real-time churn predictions
-4. **Model Performance** (`/performance`) - Comprehensive metrics
-5. **Feature Analysis** (`/features`) - Feature importance
-6. **MLOps Monitoring** (`/monitoring`) - Production monitoring
+1. **Home** (`/`) — landing overview
+2. **Data Explorer** (`/explorer`) — interactive visualizations
+3. **Model Predictor** (`/predictor`) — churn prediction form
+4. **Model Performance** (`/performance`) — metrics views
+5. **Feature Analysis** (`/features`) — feature importance
+6. **MLOps Monitoring** (`/monitoring`) — monitoring panels
 
 ### Key Components
 
-- **Navigation** - Sticky header with smooth transitions
-- **MetricCard** - Animated metric display cards
-- **Charts** - Plotly.js integration for advanced visualizations
-- **Forms** - Interactive prediction forms with real-time updates
+- **Navigation** — sticky header
+- **MetricCard** — metric display
+- Charts via Plotly.js / Recharts
 
 ## API Integration
 
-The dashboard calls Python scripts via API routes:
+In development, the dashboard can call:
 
-- `POST /api/predict` - Makes predictions using trained model
-- `GET /api/metrics` - Retrieves model performance metrics
-- `GET /api/data` - Gets dataset information
+- `POST /api/predict` — prediction path (see `app/api/predict/route.ts` and `scripts/predict.py`)
+
+Static GitHub Pages export does not serve Route Handlers; use an external API or client-only logic for that host.
 
 ## Customization
 
 ### Colors
 
-Edit `tailwind.config.js`:
-
-```js
-colors: {
-  primary: {
-    // Your colors
-  }
-}
-```
+Edit `tailwind.config.js`.
 
 ### Animations
 
-Modify Framer Motion in components:
-
-```tsx
-<motion.div
-  initial={{ opacity: 0 }}
-  animate={{ opacity: 1 }}
-  transition={{ duration: 0.5 }}
->
-```
+Framer Motion in page/components.
 
 ### Styling
 
-- Global styles: `app/globals.css`
-- Component styles: Tailwind CSS classes
-- Custom CSS: Add to `globals.css`
+- Global: `app/globals.css`
+- Utility classes: Tailwind CSS
 
 ## Deployment
 
-### Vercel (Recommended - One Click)
+### Local production-style static build
 
-1. Push to GitHub
-2. Import project in Vercel
-3. Deploy automatically
-
-### Docker
-
-```dockerfile
-FROM node:18-alpine
-WORKDIR /app
-COPY package*.json ./
-RUN npm install
-COPY . .
-RUN npm run build
-EXPOSE 3000
-CMD ["npm", "start"]
+```bash
+cd nextjs-dashboard
+NODE_ENV=production npm run build
+# output in out/
 ```
 
-### Other Platforms
+Production config sets `basePath` / `assetPrefix` to `/MLOps_Dashboard` for GitHub Pages project URLs.
 
-- **Netlify**: Connect GitHub repo
-- **AWS Amplify**: Connect repository  
-- **Railway**: Deploy with one click
-- **Heroku**: Use Node.js buildpack
+### GitHub Pages
+
+Workflow: `.github/workflows/deploy-pages.yml`. **Pages is not enabled yet** — enable **Settings → Pages → Source: GitHub Actions**. Details: `nextjs-dashboard/GITHUB_PAGES_SETUP.md`.
+
+### Vercel / other Node hosts
+
+Import the repo, set the project root to `nextjs-dashboard`. For non-Pages hosts you may want to clear `basePath` / `assetPrefix` in `next.config.js`.
 
 ## Environment Variables
 
-Create `.env.local`:
+Optional `nextjs-dashboard/.env.local`:
 
 ```env
 NEXT_PUBLIC_API_URL=http://localhost:3000
 PYTHON_PATH=/usr/bin/python3
 ```
 
-## Performance
-
-- Server-side rendering
-- Image optimization
-- Code splitting
-- Lazy loading
-- Optimized bundle size
-
-## Browser Support
-
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
-
 ## Troubleshooting
 
-### Port Already in Use
-Change port in `package.json`:
-```json
-"dev": "next dev -p 3001"
+### Port already in use
+
+```bash
+npm run dev -- -p 3001
 ```
 
-### Module Not Found
+### Module not found
+
 ```bash
 rm -rf node_modules package-lock.json
 npm install
 ```
 
-### Python Script Not Found
-Ensure `scripts/predict.py` exists and is executable:
+### Python script not found
+
+Ensure `scripts/predict.py` exists when using the predict API path:
+
 ```bash
 chmod +x scripts/predict.py
 ```
 
-### Build Errors
+### Build errors
+
 ```bash
 npm run build
-# Check for TypeScript errors
 ```
-
-## Next Steps
-
-1. **Add More Charts**: Integrate Plotly.js for advanced visualizations
-2. **Real-time Updates**: Add WebSocket for live metrics
-3. **Authentication**: Add user authentication if needed
-4. **Export Features**: Add PDF/Excel export
-5. **Dark Mode**: Add theme toggle
-
-## Showcase Tips
-
-- **Demo Flow**: Home  Predictor  Performance  Monitoring
-- **Highlight**: Real-time predictions and smooth animations
-- **Mention**: Modern tech stack (Next.js, TypeScript, Tailwind)
-- **Emphasize**: Production-ready code and deployment
-
----
-
-**Ready to impress! **
-
-
-

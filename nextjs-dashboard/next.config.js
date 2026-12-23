@@ -2,17 +2,16 @@
 const nextConfig = {
   reactStrictMode: true,
   swcMinify: true,
-  // Only use static export for production builds
+  // Static export for GitHub Pages (or other static hosts) in production builds.
+  // basePath must match the GitHub Pages project path (repo name).
   ...(process.env.NODE_ENV === 'production' && {
     output: 'export',
     images: {
       unoptimized: true,
     },
-    basePath: '/MLOps',
-    assetPrefix: '/MLOps',
+    basePath: '/MLOps_Dashboard',
+    assetPrefix: '/MLOps_Dashboard',
   }),
 }
 
 module.exports = nextConfig
-
-

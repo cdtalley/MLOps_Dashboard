@@ -1,83 +1,60 @@
 # MLOps Showcase Dashboard
 
-A stunning Next.js dashboard showcasing your complete MLOps pipeline.
+Next.js UI for the churn MLOps showcase: prediction, data exploration, performance, features, and monitoring views.
 
-## Run It Now!
+## Run locally
 
 ```bash
-# 1. Install dependencies (first time only)
 npm install
-
-# 2. Start development server
 npm run dev
 ```
 
-**Open:** http://localhost:3000
+Open http://localhost:3000
 
-## For GitHub Pages Hosting
+## Static export / GitHub Pages
 
-### Automatic Deployment (Easiest)
+Production builds use `output: 'export'` with `basePath` and `assetPrefix` set to `/MLOps_Dashboard` in `next.config.js` (must match the repository name).
 
-1. **Push to GitHub:**
-   ```bash
-   git add .
-   git commit -m "Add dashboard"
-   git push
-   ```
+A workflow lives at `.github/workflows/deploy-pages.yml`. It builds this app and uploads the `out/` artifact. **GitHub Pages is not live for this repository today** (`https://cdtalley.github.io/MLOps_Dashboard/` currently 404s). To publish:
 
-2. **Enable GitHub Pages:**
-   - Go to repo  Settings  Pages
-   - Source: **GitHub Actions**
-   - Save
+1. Repo **Settings → Pages → Source: GitHub Actions**
+2. Push to `main` (or run the workflow via `workflow_dispatch`)
 
-3. **Access your site:**
-   - URL: `https://cdtalley.github.io/MLOps_Dashboard/` (Pages serves the repo name, so set `basePath` and `assetPrefix` in `next.config` to `/MLOps_Dashboard` before deploying)
-   - Takes ~2 minutes to deploy
-
-### Manual Build
-
-```bash
-npm run build
-# Upload 'out' folder to GitHub Pages
-```
+Until Pages is enabled, use local `npm run dev` or another host (Vercel, Netlify, etc.). See `GITHUB_PAGES_SETUP.md`.
 
 ## Features
 
-- Beautiful gradient UI
-- Real-time predictions
-- Interactive charts
-- Fully responsive
-- Fast & optimized
+- Prediction form wired to `/api/predict` (dev) / client-side paths for static export
+- Interactive charts (Plotly / Recharts)
+- Responsive layout
 
-## Project Structure
+## Project structure
 
 ```
 nextjs-dashboard/
-├── app/              # Pages
-├── components/       # React components
-├── public/           # Static assets
-└── package.json      # Dependencies
+├── app/              # App Router pages and API routes
+├── components/       # Shared React components
+├── types/            # TypeScript declarations
+└── package.json
 ```
 
 ## Troubleshooting
 
-**Port 3000 in use?**
+**Port 3000 in use**
+
 ```bash
-# Change port
 npm run dev -- -p 3001
 ```
 
-**Module errors?**
+**Module errors**
+
 ```bash
 rm -rf node_modules package-lock.json
 npm install
 ```
 
-## More Info
+## Related docs
 
-- See `GITHUB_PAGES_SETUP.md` for deployment details
-- See `../QUICKSTART.md` for the quick start guide
-
----
-
-**Ready to showcase! **
+- `GITHUB_PAGES_SETUP.md` — Pages deployment details
+- `../NEXTJS_SETUP.md` — fuller setup notes
+- `../QUICKSTART.md` — repo quick start

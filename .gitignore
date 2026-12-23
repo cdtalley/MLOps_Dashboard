@@ -75,6 +75,7 @@ htmlcov/
 
 # Secrets and local env
 .env.*
+!.env.example
 *.pem
 *.key
 # Python

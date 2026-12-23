@@ -1,128 +1,89 @@
-# Quick Start Guide - MLOps Showcase
+# Quick Start Guide
 
-Get up and running with the complete MLOps showcase in minutes!
+Get the document-intelligence stack and Next.js MLOps dashboard running locally.
 
 ## Prerequisites
 
 ```bash
-# Install all dependencies
-pip install -r requirements.txt
+pip install -e ".[dev]"
 ```
 
-## Option 1: Interactive Dashboard (Recommended for Showcase)
+Optional credentials (see `.env.example`):
 
-### Step 1: Train the Model
 ```bash
-# Launch Jupyter Notebook
-jupyter notebook notebooks/end_to_end_mlops_showcase.ipynb
-
-# Run all cells (Cell  Run All)
-# This will create model artifacts in artifacts/ directory
+cp .env.example .env
+# set OPENAI_API_KEY and/or Azure variables as needed
 ```
 
-### Step 2: Launch Dashboard
-```bash
-# Option A: Using launch script
-python scripts/launch_dashboard.py
+## Option 1: Next.js dashboard (recommended UI)
 
-# Option B: Direct Streamlit command
-streamlit run streamlit_app.py
+```bash
+cd nextjs-dashboard
+npm install
+npm run dev
 ```
 
-### Step 3: Explore!
-- Dashboard opens at `http://localhost:8501`
-- Navigate through different pages:
-  - Data Explorer
-  - Model Predictor
-  - Model Performance
-  - Feature Analysis
-  - MLOps Monitoring
+Open http://localhost:3000
 
-## Option 2: Jupyter Notebook Only
+Pages:
+
+- Home
+- Data Explorer
+- Model Predictor
+- Model Performance
+- Feature Analysis
+- MLOps Monitoring
+
+## Option 2: Document comparison CLI
 
 ```bash
-# Launch notebook
-jupyter notebook notebooks/end_to_end_mlops_showcase.ipynb
-
-# Or use JupyterLab
-jupyter lab notebooks/end_to_end_mlops_showcase.ipynb
+python scripts/run_document_comparison.py \
+  --contract path/to/contract.pdf \
+  --invoice path/to/invoice.pdf
 ```
 
-## Option 3: MLflow UI (Experiment Tracking)
+Full LLM-backed comparison needs `OPENAI_API_KEY` (or Azure OpenAI). Without credentials, unit tests still validate structure.
+
+## Option 3: Multi-agent audit workflow
 
 ```bash
-# Start MLflow UI
+python scripts/run_audit_workflow.py --task audit_contract_compliance
+```
+
+## Option 4: MLflow UI (if you track experiments locally)
+
+```bash
 mlflow ui
-
-# Access at http://localhost:5000
-# View all experiments, runs, and model versions
+# http://localhost:5000
 ```
 
-## Dataset Setup
+Requires the optional Azure/MLflow extras when using Azure-backed tracking: `pip install -e ".[azure]"`.
 
-### Automatic (Kaggle API)
-1. Get Kaggle API token from https://www.kaggle.com/account
-2. Place `kaggle.json` in `~/.kaggle/` (Linux/Mac) or `C:\Users\<user>\.kaggle\` (Windows)
-3. Run notebook - it will download automatically
+## Tests
 
-### Manual Download
-1. Download from: https://www.kaggle.com/datasets/blastchar/telco-customer-churn
-2. Place CSV in `data/WA_Fn-UseC_-Telco-Customer-Churn.csv`
+```bash
+# Matches CI
+python -m pytest tests/test_pipelines.py -q
 
-## What You'll See
-
-### Dashboard Features
-- Real-time churn predictions
-- Interactive data visualizations
-- Model performance metrics
-- Feature importance analysis
-- Production monitoring simulation
-
-### Notebook Features
-- Complete data pipeline
-- 5 ML models trained and compared
-- MLflow experiment tracking
-- Interactive Plotly visualizations
-- Business insights generation
+# Full suite (needs editable install above)
+python -m pytest tests/ -q
+```
 
 ## Troubleshooting
 
-### "Model not found"
-Run the notebook first to train the model
-
-### "Data not found"
-Download dataset (see Dataset Setup above)
+### "Module not found"
+Run `pip install -e ".[dev]"` from the repo root.
 
 ### Port already in use
-Use different port: `streamlit run streamlit_app.py --server.port 8502`
-
-## Next Steps
-
-1. **Explore the Dashboard**: Try different filters and predictions
-2. **Review the Notebook**: Understand the complete workflow
-3. **Check MLflow**: View experiment tracking
-4. **Customize**: Modify visualizations or add features
-
-## File Structure
-
-```
-MLOps/
-├── streamlit_app.py              # Interactive dashboard
-├── notebooks/
-│   └── end_to_end_mlops_showcase.ipynb  # Complete workflow
-├── artifacts/                    # Model files (created after training)
-├── data/                        # Dataset directory
-└── scripts/
-    └── launch_dashboard.py      # Launch helper
+```bash
+cd nextjs-dashboard && npm run dev -- -p 3001
 ```
 
-## Support
+### GitHub Pages 404
+There is no live Pages demo yet. Local `npm run dev` is the supported path. Enabling Pages requires **Settings → Pages → GitHub Actions**; see `nextjs-dashboard/GITHUB_PAGES_SETUP.md`.
 
-- Dashboard README: `DASHBOARD_README.md`
-- Notebook README: `notebooks/README.md`
+## Related docs
+
 - Main README: `README.md`
-
-Happy exploring! 
-
-
-
+- Dashboard setup: `NEXTJS_SETUP.md`
+- Notebook notes: `notebooks/README.md` (showcase `.ipynb` is not checked in)

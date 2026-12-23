@@ -1,29 +1,6 @@
 # AI Document Intelligence & Audit System
 
-## In plain language
-
-This is a document-intelligence layout: compare a contract with an invoice, then route the result through specialist steps. Parts of the pipeline call an LLM when credentials are present. Without them, the tests check structure and do not claim a model score.
-
-Who it is for: someone reading Drake Talley's document-audit design.
-
-How it works:
-
-1. Text is split into chunks.
-2. A comparator looks for mismatches between two documents.
-3. Specialist steps attach a structured note.
-
-Quickstart:
-
-```bash
-python -m venv .venv && source .venv/bin/activate
-pip install pytest langchain-core langchain-openai
-pytest tests/test_pipelines.py -q
-```
-
-Limits: a full comparison needs an API key. This repository does not ship a measured accuracy number.
-
-
-Document intelligence and audit system: RAG-based contract-versus-invoice comparison, a coordinator with specialist audit agents, Azure ML deployment hooks, and a Next.js MLOps dashboard for a churn model.
+This system compares contracts against invoices and routes the findings through a multi-agent audit workflow. It surfaces mismatches in terms, amounts, and obligations before they become operational or compliance issues. Documents are chunked and embedded for retrieval; a comparator scores semantic overlap and flags discrepancies; specialist agents for document analysis, compliance, and risk attach structured notes. LLM steps run when API credentials are configured. The repository also includes Azure ML deployment hooks and a Next.js dashboard for an MLOps churn-scoring showcase.
 
 ## Overview
 
@@ -32,6 +9,7 @@ This system provides:
 - **Multi-agent orchestration**: Coordinated agents for audit tasks and decision support
 - **Transcription & NLP pipelines**: Customer interaction analysis and insights
 - **Azure ML deployment**: scoring script, experiment tracking and deployment configuration
+- **Next.js MLOps dashboard**: interactive churn scoring, exploration, and monitoring UI
 
 ## Architecture
 
@@ -41,6 +19,7 @@ This system provides:
 ├── pipelines/           # NLP and transcription pipelines
 ├── azure_ml/            # Azure ML deployment configs
 ├── monitoring/          # Observability and monitoring
+├── nextjs-dashboard/    # Next.js MLOps showcase UI
 └── config/              # Configuration management
 ```
 
@@ -49,11 +28,8 @@ This system provides:
 ### Option 1: Next.js dashboard
 
 ```bash
-# Install Python dependencies
-pip install -r requirements.txt
-
-# Train the model (run notebook)
-jupyter notebook notebooks/end_to_end_mlops_showcase.ipynb
+# Install Python package (editable, with test extras)
+pip install -e ".[dev]"
 
 # Launch Next.js dashboard
 cd nextjs-dashboard
@@ -63,56 +39,43 @@ npm run dev
 
 Visit: **http://localhost:3000**
 
-### Option 2: Jupyter Notebook
+### Option 2: Document comparison CLI
 
 ```bash
-# Install dependencies
-pip install -r requirements.txt
+pip install -e ".[dev]"
 
-# Run notebook
-jupyter notebook notebooks/end_to_end_mlops_showcase.ipynb
+# Optional: LLM-backed comparison needs credentials
+export OPENAI_API_KEY="your-key"
+# or configure Azure OpenAI via .env (see .env.example)
+
+python scripts/run_document_comparison.py \
+  --contract path/to/contract.pdf \
+  --invoice path/to/invoice.pdf
 ```
 
-### Option 3: Original System
+### Option 3: Multi-agent audit workflow
 
 ```bash
-# Install dependencies
-pip install -r requirements.txt
-
-# Set environment variables
-export AZURE_ML_WORKSPACE_NAME="your-workspace"
-export AZURE_ML_RESOURCE_GROUP="your-rg"
+pip install -e ".[dev]"
 export OPENAI_API_KEY="your-key"
 
-# Run document comparison
-python -m rag_system.compare_documents --contract contract.pdf --invoice invoice.pdf
-
-# Start multi-agent audit system
-python -m agents.orchestrator --task audit_contract_compliance
+python scripts/run_audit_workflow.py --task audit_contract_compliance
 ```
 
 ## Features
 
 ### Next.js dashboard
-- **Web application**: responsive Next.js UI
-- **Predictions**: interactive churn scoring interface
-- **Data Explorer** - Interactive visualizations with filters
-- **Model performance**: metrics dashboard
-- **MLOps monitoring**: drift and performance views
-- **Feature Analysis** - Feature importance visualization
-
-### End-to-End MLOps Notebook
-- Complete workflow from raw data to insights
-- 5 ML models trained and compared
-- MLflow experiment tracking
-- Interactive Plotly visualizations
-- Production deployment preparation
+- Responsive Next.js UI for the churn MLOps showcase
+- Interactive prediction interface
+- Data explorer with filterable visualizations
+- Model performance and feature views
+- Drift and monitoring panels
 
 ### Document Comparison (RAG)
 - Semantic similarity matching between contracts and invoices
 - Discrepancy detection and highlighting
 - Chunked processing for large documents
-- Azure OpenAI integration
+- Azure OpenAI or local embedding fallbacks
 
 ### Multi-Agent System
 - Coordinator agent for task orchestration
@@ -121,10 +84,9 @@ python -m agents.orchestrator --task audit_contract_compliance
 - Audit workflow automation
 
 ### Azure Integration
-- Azure ML model deployment
-- Databricks integration for data processing
-- MLflow experiment tracking
-- Azure Storage for document management
+- Azure ML model deployment helpers
+- MLflow experiment tracking hooks
+- Scoring script for endpoint deployment
 
 ## Project Structure
 
@@ -140,20 +102,22 @@ python -m agents.orchestrator --task audit_contract_compliance
 │   ├── document_analyzer.py
 │   ├── compliance_checker.py
 │   └── risk_assessor.py
-├── azure_ml/           # Azure ML integration
+├── azure_ml/            # Azure ML integration
 │   ├── deployment.py
 │   ├── experiment_tracking.py
 │   └── score.py
-├── pipelines/          # NLP and transcription
+├── pipelines/           # NLP and transcription
 │   ├── transcription_pipeline.py
 │   └── nlp_pipeline.py
-├── monitoring/         # Observability
+├── monitoring/          # Observability
 │   ├── metrics.py
 │   └── logging_config.py
-├── config/             # Configuration
-├── examples/           # Usage examples
-├── tests/              # Test suite
-└── scripts/            # CLI tools
+├── nextjs-dashboard/    # Next.js MLOps showcase
+├── config/              # Configuration
+├── examples/            # Usage examples
+├── tests/               # Test suite
+├── scripts/             # CLI tools
+└── notebooks/           # Notebook notes (see notebooks/README.md)
 ```
 
 ## Key Features
@@ -161,7 +125,7 @@ python -m agents.orchestrator --task audit_contract_compliance
 - **Error handling, structured logging and metrics** in `monitoring/`
 - **Azure ML deployment** configuration in `azure_ml/`
 - **Modular agents**: add a specialist by subclassing `base_agent.py`
-- **Experiment tracking** with MLflow
+- **Experiment tracking** with MLflow hooks
 
 ## Development
 
@@ -179,12 +143,15 @@ make format
 make run-examples
 ```
 
+CI runs `pytest tests/test_pipelines.py`. Locally, `pip install -e ".[dev]"` then `pytest tests/` covers the full suite.
+
 ## Design documentation
 
 - **[TECHNICAL_DECISIONS.md](TECHNICAL_DECISIONS.md)**: design decisions and rationale
 - **[ARCHITECTURE.md](ARCHITECTURE.md)**: system architecture
+- **[NEXTJS_SETUP.md](NEXTJS_SETUP.md)**: dashboard setup
+- **[DEPLOYMENT.md](DEPLOYMENT.md)**: Azure ML and local deployment notes
 
 ## License
 
 MIT
-
