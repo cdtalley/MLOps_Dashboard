@@ -36,5 +36,5 @@ deploy:
 setup-dev:
 	pip install -e ".[dev]"
 	pip install pytest-cov black flake8 mypy
-	cp .env.example .env
+	@if [ ! -f .env ]; then cp .env.example .env; echo "Created .env from .env.example"; else echo ".env already present"; fi
 

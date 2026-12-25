@@ -3,9 +3,10 @@
 ## Azure ML Deployment
 
 ### Prerequisites
-- Azure subscription with ML workspace
+- Azure subscription with an ML workspace
 - Azure CLI installed and configured
-- Required environment variables set (see `.env.example`)
+- Environment variables set (copy `.env.example` to `.env`)
+- Optional extras: `pip install -e ".[azure]"`
 
 ### Steps
 
@@ -42,7 +43,6 @@ deployment.deploy_model(
 ### Testing Deployment
 ```python
 import requests
-import json
 
 endpoint_uri = deployment.get_endpoint_scoring_uri("document-comparison-endpoint")
 response = requests.post(
@@ -56,7 +56,7 @@ response = requests.post(
 
 ### Setup
 ```bash
-pip install -r requirements.txt
+pip install -e ".[dev]"
 cp .env.example .env
 # Edit .env with your credentials
 ```
@@ -72,6 +72,16 @@ python examples/document_comparison_example.py
 python examples/multi_agent_example.py
 ```
 
+## Next.js dashboard
+
+```bash
+cd nextjs-dashboard
+npm install
+npm run dev
+```
+
+For static hosting / GitHub Pages, see `nextjs-dashboard/GITHUB_PAGES_SETUP.md`. Pages is not enabled on this repository yet (Settings → Pages → GitHub Actions required).
+
 ## Databricks Integration
 
 For Databricks processing, use the Databricks SQL connector:
@@ -79,22 +89,7 @@ For Databricks processing, use the Databricks SQL connector:
 ```python
 from databricks import sql
 
-connection = sql.connect(
-    server_hostname=os.getenv("DATABRICKS_SERVER_HOSTNAME"),
-    http_path=os.getenv("DATABRICKS_HTTP_PATH"),
-    access_token=os.getenv("DATABRICKS_TOKEN")
-)
+# Configure connection with workspace credentials
 ```
 
-## Monitoring
-
-Metrics are collected via Prometheus and can be visualized in Azure Monitor or Grafana.
-
-Enable monitoring:
-```python
-from monitoring import MetricsCollector
-
-collector = MetricsCollector(use_prometheus=True)
-collector.record_prediction("model_name", latency=0.5, confidence=0.9)
-```
-
+Databricks is an optional integration path; connector packages are not declared in the core `pyproject.toml` dependencies.

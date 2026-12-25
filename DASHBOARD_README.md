@@ -1,161 +1,53 @@
-# MLOps Showcase Dashboard - Plotly Dash & Voila
+# MLOps Showcase Dashboard
 
-Professional interactive web applications showcasing the complete MLOps pipeline.
-
-## Two Options Available
-
-### Option 1: Plotly Dash Dashboard (Recommended)
-A custom-built, professional dashboard with full control over design and functionality.
-
-### Option 2: Voila (Notebook as Web App)
-Convert your Jupyter notebook directly into an interactive web application.
+The supported interactive UI is the **Next.js** app under `nextjs-dashboard/`.
 
 ## Quick Start
 
-### Prerequisites
 ```bash
-pip install -r requirements.txt
+cd nextjs-dashboard
+npm install
+npm run dev
 ```
 
-### Option 1: Launch Dash Dashboard
+Open http://localhost:3000
 
-**Using launch script:**
+Helper scripts from the repo root:
+
 ```bash
-python scripts/launch_dash.py
+bash scripts/launch_nextjs.sh
+# Windows: scripts\launch_nextjs.bat
 ```
 
-**Direct command:**
-```bash
-python dash_app.py
-```
+## Pages
 
-**Or:**
-```bash
-python -m dash_app
-```
+- **Home** — overview
+- **Data Explorer** — interactive visualizations
+- **Model Predictor** — churn scoring form (`/api/predict` in dev)
+- **Model Performance** — metrics views
+- **Feature Analysis** — feature importance views
+- **MLOps Monitoring** — monitoring panels
 
-Dashboard opens at: `http://localhost:8050`
+## Other launch scripts (not wired)
 
-### Option 2: Launch Voila (Notebook Web App)
+These helpers exit with a clear error if their targets are missing:
 
-**Using launch script:**
-```bash
-python scripts/launch_voila.py
-```
+| Script | Expected target | Status |
+|--------|-----------------|--------|
+| `scripts/launch_dash.py` | `dash_app.py` | Not in repo |
+| `scripts/launch_dashboard.py` | `streamlit_app.py` | Not in repo |
+| `scripts/launch_voila.py` | `notebooks/end_to_end_mlops_showcase.ipynb` | Not in repo |
 
-**Direct command:**
-```bash
-voila notebooks/end_to_end_mlops_showcase.ipynb --port=8866
-```
-
-Notebook web app opens at: `http://localhost:8866`
-
-## Dash Dashboard Features
-
-### Pages:
-- ** Home** - Overview and navigation
-- ** Data Explorer** - Interactive data visualizations with filters
-- ** Model Predictor** - Real-time churn predictions
-- ** Model Performance** - Comprehensive metrics
-- ** Feature Analysis** - Feature importance
-- ** MLOps Monitoring** - Production monitoring
-
-### Key Features:
-- Real-time predictions with probability scores
-- Interactive Plotly visualizations
-- Filterable data exploration
-- Beautiful gradient UI
-- Responsive design
-- Professional styling
-
-## Voila Features
-
-- Converts notebook directly to web app
-- All notebook cells become interactive
-- Preserves all visualizations
-- No code changes needed
-- Great for showcasing notebook work
-
-## Customization
-
-### Dash Dashboard
-- Edit `dash_app.py` to customize layout
-- Modify CSS in the `app.index_string`
-- Add new callbacks for interactivity
-- Customize colors and styling
-
-### Voila
-- Edit notebook cells directly
-- Voila automatically renders them
-- Use `ipywidgets` for interactivity
-- Configure via `voila.json`
+Use the Next.js dashboard above.
 
 ## Deployment
 
-### Dash Dashboard
+- **Local / Node host**: `npm run dev` or `npm run build` + `npm start` (dev server path; production static export uses `output: 'export'`)
+- **GitHub Pages**: workflow at `.github/workflows/deploy-pages.yml`; enable **Settings → Pages → GitHub Actions**. The Pages URL is not live until that setting is on (see `nextjs-dashboard/GITHUB_PAGES_SETUP.md`).
+- **Vercel / Netlify**: import the repo and set the app root to `nextjs-dashboard`
 
-**Heroku:**
-```bash
-# Create Procfile
-echo "web: gunicorn dash_app:server" > Procfile
-git push heroku main
-```
+## Related docs
 
-**Docker:**
-```dockerfile
-FROM python:3.9-slim
-WORKDIR /app
-COPY requirements.txt .
-RUN pip install -r requirements.txt
-COPY . .
-CMD ["python", "dash_app.py"]
-```
-
-**Streamlit Cloud** (if you prefer):
-- Not available for Dash, but Dash has its own deployment options
-
-### Voila
-
-**Binder:**
-- Push to GitHub
-- Create Binder link
-- Voila runs automatically
-
-**JupyterHub:**
-- Install Voila extension
-- Access notebooks as web apps
-
-## Comparison
-
-| Feature | Dash | Voila |
-|---------|------|-------|
-| Customization | High | Medium |
-| Setup Time | Medium | Low |
-| Best For | Custom dashboards | Notebook showcase |
-| Interactivity | Full control | Notebook-based |
-| Styling | Custom CSS | Notebook theme |
-
-## Troubleshooting
-
-### Dash Issues
-- **Port in use**: Change port in `dash_app.py` (last line)
-- **Import errors**: Ensure all dependencies installed
-- **Model not found**: Run notebook first to train model
-
-### Voila Issues
-- **Notebook errors**: Fix errors in notebook first
-- **Widgets not working**: Install `ipywidgets`
-- **Styling**: Configure via `voila.json`
-
-## Next Steps
-
-1. **Try Both**: See which you prefer
-2. **Customize**: Modify to your needs
-3. **Deploy**: Share with others
-4. **Enhance**: Add more features
-
-## Support
-
-- Dash docs: https://dash.plotly.com
-- Voila docs: https://voila.readthedocs.io
-- Plotly docs: https://plotly.com/python
+- `NEXTJS_SETUP.md`
+- `nextjs-dashboard/README.md`
+- `QUICKSTART.md`

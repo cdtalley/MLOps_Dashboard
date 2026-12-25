@@ -41,7 +41,7 @@ export default function DeploymentPage() {
   const artifacts = [
     { name: 'model.pkl', size: '2.4 MB', type: 'Model' },
     { name: 'preprocessor.pkl', size: '156 KB', type: 'Preprocessor' },
-    { name: 'requirements.txt', size: '1.2 KB', type: 'Dependencies' },
+    { name: 'pyproject.toml', size: '1.2 KB', type: 'Dependencies' },
     { name: 'config.yaml', size: '0.8 KB', type: 'Configuration' },
     { name: 'metadata.json', size: '0.5 KB', type: 'Metadata' },
   ]

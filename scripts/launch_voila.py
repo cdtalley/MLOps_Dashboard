@@ -9,6 +9,8 @@ def main():
     
     if not notebook_path.exists():
         print(f"Error: Notebook not found at {notebook_path}")
+        print("Showcase notebook is not checked in. See notebooks/README.md.")
+        print("For the UI, use: cd nextjs-dashboard && npm install && npm run dev")
         sys.exit(1)
     
     print("🚀 Launching Notebook as Web App (Voila)...")
